@@ -144,6 +144,7 @@ Always use the CSS variables (`var(--bg)`, `var(--hero-bg)`, etc.), never raw he
 
 ## 7. For Claude: checklist before handing a change back
 
+0. **Start from the latest version, and end on it.** Stuart sometimes changes the site from his own computer too. At the start of every session, and again just before you commit, run `git fetch origin main` and make sure your branch includes the latest `origin/main` (rebase onto it if not). If a pull request on GitHub says "This branch has conflicts", rebase onto `origin/main`, resolve the conflicts so that both Pooja's and Stuart's changes are kept, rebuild, and push again. Never discard someone else's change to settle a conflict. If you can't tell which version is right, ask Pooja.
 1. `node build.js` runs without errors.
 2. Search `dist/` for the new text to confirm it's in the built page.
 3. Run `grep -rn "@include" dist/*.html`. This should return nothing.
@@ -165,6 +166,7 @@ Pooja isn't a developer. Keep explanations short and non-technical, and never as
 | Claude can't see the repository | The Claude GitHub App isn't installed on it, or GitHub was connected under the wrong account | In claude.ai/code settings, reconnect GitHub as `pbala26` and install the app on `pooja-balasubramanian-site` |
 | Red ✗ in the GitHub **Actions** tab, failing at "Build site" | An HTML or JSON mistake broke the build | Start a Claude session: *"The latest deploy failed at Build site. Check the Actions log and fix it."* Or revert the last pull request |
 | Red ✗ failing at "Deploy to Cloudflare Pages", mentioning authentication or `9106` | The Cloudflare API token has expired or been revoked | Not fixable from Claude. The Cloudflare account owner must create a new token (Account → Cloudflare Pages → Edit) and set it as the `CLOUDFLARE_API_TOKEN` repo secret. See section 9 |
+| Pull request says "This branch has conflicts" and the Merge button is grey | Stuart changed the same file since this session started | Tell Claude: *"The pull request has conflicts. Update it with the latest main and keep both sets of changes."* |
 | Green ✓ but the site looks unchanged | Browser cache | Hard-reload (Cmd+Shift+R) or open in a private window |
 | A change looks wrong after going live | — | Open the merged pull request on GitHub, click **Revert**, then merge the revert |
 
@@ -180,4 +182,4 @@ Pooja isn't a developer. Keep explanations short and non-technical, and never as
 | Domain | `pooja-balasubramanian-site.pages.dev` | No custom domain yet |
 | Claude | Pooja's own Claude account (Pro or Max) | Used through claude.ai/code |
 
-Stuart built the site and can still edit it from his Mac. If both of you edit, there's no conflict as long as Stuart pulls the latest version before making changes.
+Stuart built the site and can still edit it from his Mac. Pooja doesn't need to do anything to stay in sync: every Claude Code session starts from the latest version on GitHub. Stuart pulls before editing locally and pushes promptly when he's done; Claude keeps its branch current as in section 7.
