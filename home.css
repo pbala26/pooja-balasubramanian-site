@@ -1259,6 +1259,24 @@ body.cv-page .category-intro .quick-nav-links {
 .consultancy-entry:has(> .rule) {
   margin-bottom: 0;
 }
+/* Logo of the commissioning organisation / publishing journal, floated
+   to the right of the entry's title and description. */
+.entry-logo {
+  float: right;
+  width: 112px;
+  height: auto;
+  margin: 4px 0 16px 28px;
+  background: #fff;
+}
+.entry-logo ~ .rule {
+  clear: both;
+}
+@media (max-width: 600px) {
+  .entry-logo {
+    width: 72px;
+    margin-left: 16px;
+  }
+}
 .consultancy-entry h3 {
   font-size: 22px;
   font-weight: 500;
