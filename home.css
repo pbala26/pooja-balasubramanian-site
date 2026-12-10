@@ -1224,6 +1224,39 @@ body.consultancy-page .category-intro .standfirst {
   font-size: 24px;
   line-height: 1.45;
 }
+/* Row of organisation logos under the intro paragraph, same column as
+   the standfirst. Each logo sits in an identical square white tile. */
+body.consultancy-page .category-intro .logo-row {
+  grid-column: 1 / -1;
+  width: min(670px, 100%);
+  margin: 32px auto 0;
+  padding: 0;
+  list-style: none;
+  display: grid;
+  grid-template-columns: repeat(6, 1fr);
+  gap: 12px;
+}
+.logo-row li {
+  margin: 0;
+  padding: 0;
+}
+.logo-row img {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 1 / 1;
+  object-fit: contain;
+  background: #fff;
+  box-sizing: border-box;
+}
+.logo-row img.logo-wide {
+  padding: 8px;
+}
+@media (max-width: 600px) {
+  body.consultancy-page .category-intro .logo-row {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
 /* The CTA block sits directly in .category-intro's 10-column grid on
    these pages, so it needs an explicit placement — without one it gets
    auto-placed into a single 1fr track and the text collapses into a
