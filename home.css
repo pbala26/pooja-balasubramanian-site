@@ -1267,6 +1267,14 @@ body.cv-page .category-intro .quick-nav-links {
   height: auto;
   margin: 4px 0 16px 28px;
   background: #fff;
+  /* every logo sits in the same square white tile, whatever its shape */
+  aspect-ratio: 1 / 1;
+  object-fit: contain;
+  box-sizing: border-box;
+}
+/* wide (landscape) logos get a little breathing room inside the tile */
+.entry-logo--wide {
+  padding: 10px;
 }
 .entry-logo ~ .rule {
   clear: both;
