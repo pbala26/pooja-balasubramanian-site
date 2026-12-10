@@ -1233,8 +1233,8 @@ body.consultancy-page .category-intro .logo-row {
   padding: 0;
   list-style: none;
   display: grid;
-  grid-template-columns: repeat(6, 1fr);
-  gap: 12px;
+  grid-template-columns: repeat(7, 1fr);
+  gap: 10px;
 }
 .logo-row li {
   margin: 0;
@@ -1254,7 +1254,7 @@ body.consultancy-page .category-intro .logo-row {
 }
 @media (max-width: 600px) {
   body.consultancy-page .category-intro .logo-row {
-    grid-template-columns: repeat(3, 1fr);
+    grid-template-columns: repeat(4, 1fr);
   }
 }
 /* The CTA block sits directly in .category-intro's 10-column grid on
@@ -1304,6 +1304,11 @@ body.cv-page .category-intro .quick-nav-links {
   aspect-ratio: 1 / 1;
   object-fit: contain;
   box-sizing: border-box;
+}
+/* a second logo on the same entry stacks underneath the first */
+.entry-logo + .entry-logo {
+  clear: right;
+  margin-top: 0;
 }
 /* wide (landscape) logos get a little breathing room inside the tile */
 .entry-logo--wide {
